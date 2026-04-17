@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #050505;
+  --color-surface: #121212;
+  --color-accent-primary: #00f2ff;
+  --color-accent-secondary: #ff007a;
+  --color-text-main: #ffffff;
+  --color-text-muted: #888888;
+  --color-border: #222222;
+  
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Courier New', monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-text-main font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .glitch {
+    position: relative;
+    text-shadow: 0.05em 0 0 rgba(255, 0, 122, 0.75),
+      -0.025em -0.05em 0 rgba(0, 242, 255, 0.75),
+      0.025em 0.05em 0 rgba(255, 255, 0, 0.75);
+    animation: glitch 1s infinite;
+  }
+
+  .glitch span {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  @keyframes glitch {
+    0% {
+      text-shadow: 0.05em 0 0 rgba(255, 0, 122, 0.75),
+        -0.025em -0.05em 0 rgba(0, 242, 255, 0.75),
+        0.025em 0.05em 0 rgba(255, 255, 0, 0.75);
+    }
+    14% {
+      text-shadow: 0.05em 0 0 rgba(255, 0, 122, 0.75),
+        -0.025em -0.05em 0 rgba(0, 242, 255, 0.75),
+        0.025em 0.05em 0 rgba(255, 255, 0, 0.75);
+    }
+    15% {
+      text-shadow: -0.05em -0.025em 0 rgba(255, 0, 122, 0.75),
+        0.025em 0.025em 0 rgba(0, 242, 255, 0.75),
+        -0.05em -0.05em 0 rgba(255, 255, 0, 0.75);
+    }
+    49% {
+      text-shadow: -0.05em -0.025em 0 rgba(255, 0, 122, 0.75),
+        0.025em 0.025em 0 rgba(0, 242, 255, 0.75),
+        -0.05em -0.05em 0 rgba(255, 255, 0, 0.75);
+    }
+    50% {
+      text-shadow: 0.025em 0.05em 0 rgba(255, 0, 122, 0.75),
+        0.05em 0 0 rgba(0, 242, 255, 0.75),
+        0 -0.05em 0 rgba(255, 255, 0, 0.75);
+    }
+    99% {
+      text-shadow: 0.025em 0.05em 0 rgba(255, 0, 122, 0.75),
+        0.05em 0 0 rgba(0, 242, 255, 0.75),
+        0 -0.05em 0 rgba(255, 255, 0, 0.75);
+    }
+    100% {
+      text-shadow: -0.025em 0 0 rgba(255, 0, 122, 0.75),
+        -0.025em -0.025em 0 rgba(0, 242, 255, 0.75),
+        -0.025em -0.05em 0 rgba(255, 255, 0, 0.75);
+    }
+  }
+}
